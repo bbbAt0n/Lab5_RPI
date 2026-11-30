@@ -44,7 +44,6 @@ lab5/
     │   │   └── SurfaceCard.tsx # Базовая тёмная карточка с тенью
     │   └── layout/
     │       ├── Header.tsx      # Верхняя панель навигации FORMA
-    │       ├── Footer.tsx      # Нижняя подпись варианта
     │       └── MainLayout.tsx  # Общий каркас страниц
     ├── pages/
     │   ├── StartPage.tsx       # Главный экран по макету + 3D-графика и SVG-иконки
@@ -98,8 +97,8 @@ npm run lint
 | Ресурс | Исходный размер | Gzip | Назначение |
 | --- | --- | --- | --- |
 | `index.html` | `0.65 kB` | `0.42 kB` | Точка входа и метаданные |
-| `assets/index-*.css` | `6.63 kB` | `2.02 kB` | Стили макета и токены |
-| `assets/index-*.js` | `268.28 kB` | `85.75 kB` | Основной чанк (`React`, `Router`, `StartPage`) |
+| `assets/index-*.css` | `6.45 kB` | `1.97 kB` | Стили макета и токены |
+| `assets/index-*.js` | `268.02 kB` | `85.65 kB` | Основной чанк (`React`, `Router`, `StartPage`) |
 | `assets/PlaceholderPage-*.js` | `0.97 kB` | `0.52 kB` | Ленивый чанк вторичных разделов |
 | `assets/PlaceholderPage-*.css` | `0.85 kB` | `0.42 kB` | Стили вторичных разделов |
 | `assets/forma-polyhedron-*.webp` | `145.85 kB` | — | Анимированный 3D-икосаэдр (сжат с `822 kB` GIF) |

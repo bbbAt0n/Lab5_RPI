@@ -3,7 +3,7 @@
   background-color: var(--color-bg);
   display: flex;
   justify-content: center;
-  padding: 28px 24px 20px;
+  padding: 28px 24px 32px;
 }
 
 .container {

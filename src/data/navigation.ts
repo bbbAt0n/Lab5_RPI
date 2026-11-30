@@ -78,7 +78,6 @@ export const HERO_CONTENT = {
   description:
     'Исследуйте возможности, находите вдохновение и выбирайте то, что подходит именно вам.',
   ctaLabel: 'Подробнее',
-  variantLabel: 'ВАРИАНТ 02 / 30',
 } as const;
 
 export const ACCENT_DOT_CARDS: AccentDotItem[] = [

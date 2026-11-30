@@ -108,7 +108,7 @@ export function StartPage() {
             <Button
               variant="amber"
               className={styles.heroButton}
-              onClick={() => navigate('/solutions')}
+              onClick={() => navigate('/catalog')}
             >
               {HERO_CONTENT.ctaLabel}
             </Button>
