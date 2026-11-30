@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import type { NavSection } from '../data/navigation';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Button } from '../components/ui/Button';
 import { SurfaceCard } from '../components/ui/SurfaceCard';
 import styles from './PlaceholderPage.module.css';
@@ -10,6 +11,8 @@ interface PlaceholderPageProps {
 
 export function PlaceholderPage({ section }: PlaceholderPageProps) {
   const navigate = useNavigate();
+
+  useDocumentTitle(`FORMA — ${section.label}`);
 
   return (
     <section className={styles.wrapper} aria-labelledby="section-title">
