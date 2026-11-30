@@ -1,0 +1,180 @@
+.wrapper {
+  padding: 36px 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(300px, 412px) 1fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-teal);
+  margin: 0 0 14px 14px;
+}
+
+.featureCard {
+  background-color: var(--color-teal-card);
+  border-radius: var(--radius-xl);
+  min-height: 416px;
+  padding: 18px 44px 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-elevated);
+}
+
+.cardNumber {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-on-teal);
+}
+
+.cardTagline {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--color-text-on-teal);
+}
+
+.rightColumn {
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.description {
+  margin-top: 52px;
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--color-text-secondary);
+  max-width: 550px;
+}
+
+.actionsRow {
+  margin-top: 64px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 66px;
+}
+
+.heroButton {
+  flex-shrink: 0;
+}
+
+.dotCards {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dotCard {
+  width: 162px;
+  height: 106px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-full);
+}
+
+.dotAmber {
+  background-color: var(--color-amber);
+}
+
+.dotTeal {
+  background-color: var(--color-teal);
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.stepCard {
+  padding: 23px 24px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.stepNumber {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-teal);
+}
+
+.stepTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 1024px) {
+  .wrapper {
+    padding: 28px 0 0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .rightColumn {
+    padding-top: 0;
+  }
+
+  .featureCard {
+    min-height: 300px;
+    padding: 24px 32px 56px;
+  }
+
+  .description {
+    margin-top: 28px;
+  }
+
+  .actionsRow {
+    margin-top: 36px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dotCard {
+    width: 132px;
+    height: 92px;
+  }
+}
