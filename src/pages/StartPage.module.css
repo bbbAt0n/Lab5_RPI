@@ -29,11 +29,16 @@
   background-color: var(--color-teal-card);
   border-radius: var(--radius-xl);
   min-height: 416px;
-  padding: 18px 44px 104px;
+  padding: 20px 44px 42px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-elevated);
+  transition: background-color 240ms ease;
+}
+
+.featureCardAmber {
+  background-color: var(--color-amber);
 }
 
 .cardNumber {
@@ -41,6 +46,20 @@
   font-weight: 800;
   line-height: 1.1;
   color: var(--color-text-on-teal);
+}
+
+.visualWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.visualImage {
+  width: 184px;
+  height: 184px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px rgba(10, 24, 28, 0.32));
 }
 
 .cardTagline {
@@ -90,6 +109,15 @@
   gap: 20px;
 }
 
+.dotButton {
+  padding: 0;
+  border-radius: 14px;
+}
+
+.dotButtonActive .dotCard {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
 .dotCard {
   width: 162px;
   height: 106px;
@@ -103,6 +131,10 @@
   width: 54px;
   height: 54px;
   border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-on-teal);
 }
 
 .dotAmber {
@@ -153,8 +185,13 @@
   }
 
   .featureCard {
-    min-height: 300px;
-    padding: 24px 32px 56px;
+    min-height: 320px;
+    padding: 24px 32px 36px;
+  }
+
+  .visualImage {
+    width: 152px;
+    height: 152px;
   }
 
   .description {

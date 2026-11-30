@@ -1,3 +1,5 @@
+export type AccentTone = 'teal' | 'amber';
+
 export interface NavSection {
   id: string;
   label: string;
@@ -14,7 +16,9 @@ export interface StepCardItem {
 export interface AccentDotItem {
   id: string;
   label: string;
-  tone: 'amber' | 'teal';
+  tone: AccentTone;
+  cardNumber: string;
+  cardTagline: string;
 }
 
 export const NAV_SECTIONS: NavSection[] = [
@@ -70,8 +74,6 @@ export const NAV_SECTIONS: NavSection[] = [
 
 export const HERO_CONTENT = {
   eyebrow: 'ИДЕИ И ВОЗМОЖНОСТИ',
-  cardNumber: '01',
-  cardTagline: 'СОЗДАВАЙТЕ',
   titleLines: ['Новый взгляд', 'на привычные вещи'],
   description:
     'Исследуйте возможности, находите вдохновение и выбирайте то, что подходит именно вам.',
@@ -80,8 +82,20 @@ export const HERO_CONTENT = {
 } as const;
 
 export const ACCENT_DOT_CARDS: AccentDotItem[] = [
-  { id: 'amber-accent', label: 'Тёплый акцент', tone: 'amber' },
-  { id: 'teal-accent', label: 'Бирюзовый акцент', tone: 'teal' },
+  {
+    id: 'amber-accent',
+    label: 'Тёплый акцент: вдохновляйте',
+    tone: 'amber',
+    cardNumber: '02',
+    cardTagline: 'ВДОХНОВЛЯЙТЕ',
+  },
+  {
+    id: 'teal-accent',
+    label: 'Бирюзовый акцент: создавайте',
+    tone: 'teal',
+    cardNumber: '01',
+    cardTagline: 'СОЗДАВАЙТЕ',
+  },
 ];
 
 export const STEP_CARDS: StepCardItem[] = [

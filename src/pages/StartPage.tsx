@@ -1,15 +1,70 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import polyhedronImg from '../assets/forma-polyhedron.webp';
 import {
   ACCENT_DOT_CARDS,
   HERO_CONTENT,
   STEP_CARDS,
+  type AccentTone,
 } from '../data/navigation';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Button } from '../components/ui/Button';
 import { SurfaceCard } from '../components/ui/SurfaceCard';
 import styles from './StartPage.module.css';
 
+function AccentIcon({ tone }: { tone: AccentTone }) {
+  if (tone === 'amber') {
+    return (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 12L20 7.5M12 12V21M12 12L4 7.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function StartPage() {
   const navigate = useNavigate();
+  const [activeTone, setActiveTone] = useState<AccentTone>('teal');
+
+  useDocumentTitle('FORMA — Идеи и возможности');
+
+  const activeCard =
+    ACCENT_DOT_CARDS.find((item) => item.tone === activeTone) ??
+    ACCENT_DOT_CARDS[1];
 
   return (
     <div className={styles.wrapper}>
@@ -17,11 +72,26 @@ export function StartPage() {
         <div className={styles.leftColumn}>
           <p className={styles.eyebrow}>{HERO_CONTENT.eyebrow}</p>
 
-          <div className={styles.featureCard}>
-            <span className={styles.cardNumber}>{HERO_CONTENT.cardNumber}</span>
-            <span className={styles.cardTagline}>
-              {HERO_CONTENT.cardTagline}
-            </span>
+          <div
+            className={`${styles.featureCard} ${
+              activeTone === 'amber' ? styles.featureCardAmber : ''
+            }`.trim()}
+          >
+            <span className={styles.cardNumber}>{activeCard.cardNumber}</span>
+
+            <div className={styles.visualWrap}>
+              <img
+                src={polyhedronImg}
+                alt="Объёмная геометрическая фигура FORMA"
+                width={184}
+                height={184}
+                className={styles.visualImage}
+                decoding="async"
+                fetchPriority="high"
+              />
+            </div>
+
+            <span className={styles.cardTagline}>{activeCard.cardTagline}</span>
           </div>
         </div>
 
@@ -44,20 +114,33 @@ export function StartPage() {
             </Button>
 
             <div className={styles.dotCards}>
-              {ACCENT_DOT_CARDS.map((item) => (
-                <SurfaceCard
-                  key={item.id}
-                  interactive
-                  className={styles.dotCard}
-                  aria-label={item.label}
-                >
-                  <span
-                    className={`${styles.dot} ${
-                      item.tone === 'amber' ? styles.dotAmber : styles.dotTeal
-                    }`}
-                  />
-                </SurfaceCard>
-              ))}
+              {ACCENT_DOT_CARDS.map((item) => {
+                const isSelected = item.tone === activeTone;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={item.label}
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveTone(item.tone)}
+                    className={`${styles.dotButton} ${
+                      isSelected ? styles.dotButtonActive : ''
+                    }`.trim()}
+                  >
+                    <SurfaceCard interactive className={styles.dotCard}>
+                      <span
+                        className={`${styles.dot} ${
+                          item.tone === 'amber'
+                            ? styles.dotAmber
+                            : styles.dotTeal
+                        }`}
+                      >
+                        <AccentIcon tone={item.tone} />
+                      </span>
+                    </SurfaceCard>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

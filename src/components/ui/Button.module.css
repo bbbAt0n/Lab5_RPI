@@ -27,7 +27,7 @@
 
 .amber {
   background-color: var(--color-amber);
-  color: var(--color-text-primary);
+  color: var(--color-text-on-teal);
   padding: 18px 50px;
   border-radius: 10px;
 }
